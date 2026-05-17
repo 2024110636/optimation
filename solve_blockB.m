@@ -103,8 +103,8 @@ for n = 1:N
             neg_g_with_constraint = @(oo) -g_func(oo) + ...
                 penalty_C6_sca(oo, o_curr, d_n, fCPU(n), P0(n), n, alpha_n, gamma_n, params);
             
-            % 在 [o_lb, o_ub] 上搜索
-            o_curr = fminbnd(@(oo) -g_func(oo), o_lb, o_ub, ...
+            % 在 [o_lb, o_ub] 上搜索（含 C6 约束罚函数）
+            o_curr = fminbnd(neg_g_with_constraint, o_lb, o_ub, ...
                 optimset('TolX', params.eps_S * 0.1));
             
             % 投影到 C5 约束可行域
