@@ -32,13 +32,13 @@ fprintf('=========================================================\n\n');
 fprintf('[初始化] 生成初始可行解...\n');
 
 % 初始采样频率：取可行域中间值
-fs = ones(1, N) * 10e3;         % 10 kHz
+fs = ones(1, N) * 1.5e6;       % 取可行域中间值 (fs_min=1e6 ~ fs_max=2e6)
 
 % 初始压缩因子：取中间值
 o = ones(1, N) * 0.5;           % 0.5
 
 % 初始 CPU 频率：取中间值
-fCPU = ones(1, N) * 0.5e9;     % 500 MHz
+fCPU = ones(1, N) * 0.75e9;    % 750 MHz (fCPU_min=0.5e9 ~ fCPU_max=1e9)
 
 % 初始控制中心算力：均分
 fCC = ones(1, N) * (params.fCC_max / N);  % 1 GHz each
@@ -51,7 +51,7 @@ P0 = compute_P0_min(fs, o, fCPU, fCC, params);
 if ~feasible
     warning('初始解不满足约束! 违反量: %.4e. 尝试调整初始值...', violation);
     % 降低采样频率以确保可行
-    fs = ones(1, N) * 5e3;
+    fs = ones(1, N) * params.fs_min;
     P0 = compute_P0_min(fs, o, fCPU, fCC, params);
     [feasible, ~] = check_feasibility(fs, o, fCPU, P0, fCC, params);
     if ~feasible
